@@ -46,12 +46,12 @@ const Contact = () => {
                     </h2>
                     <div className="w-20 h-1 bg-teal-500 mt-4 rounded-full" />
                     <p className="text-gray-600 mt-4 max-w-2xl ">
-                        Tertarik untuk berkolaborasi atau memiliki pertanyaan? Jangan ragu untuk menghubungi saya melalui saluran di bawah ini!
+                        Yuk Kenalan! Jangan ragu untuk menghubungi saya. Welcome to everyone.
                     </p>
                 </div>
 
-                <div className="max-w-4xl ">
-                    <div className="grid md:grid-cols-2 gap-6">
+                <div className="w-full">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         {contactInfo.map((item, index) => (
                             <Card
                                 key={index}
@@ -62,24 +62,24 @@ const Contact = () => {
                                         href={item.href}
                                         target={item.href.startsWith('mailto') ? '_self' : '_blank'}
                                         rel="noopener noreferrer"
-                                        className="flex items-center gap-5"
+                                        className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4"
                                     >
-                                        <div className="p-4 bg-gray-50 rounded-xl transition-colors group-hover:bg-white">
+                                        <div className="p-4 bg-gray-50 rounded-xl transition-colors group-hover:bg-white shrink-0">
                                             <item.icon className="w-6 h-6 text-gray-600" />
                                         </div>
-                                        <div>
+                                        <div className="overflow-hidden break-words w-full">
                                             <p className="text-sm text-gray-500 mb-1">{item.label}</p>
-                                            <p className="font-bold text-gray-900">{item.value}</p>
+                                            <p className="font-bold text-gray-900 break-words">{item.value}</p>
                                         </div>
                                     </a>
                                 ) : (
-                                    <div className="flex items-center gap-5">
-                                        <div className="p-4 bg-gray-50 rounded-xl transition-colors group-hover:bg-white">
+                                    <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-4">
+                                        <div className="p-4 bg-gray-50 rounded-xl transition-colors group-hover:bg-white shrink-0">
                                             <item.icon className="w-6 h-6 text-gray-600" />
                                         </div>
-                                        <div>
+                                        <div className="overflow-hidden break-words w-full">
                                             <p className="text-sm text-gray-500 mb-1">{item.label}</p>
-                                            <p className="font-bold text-gray-900">{item.value}</p>
+                                            <p className="font-bold text-gray-900 break-words">{item.value}</p>
                                         </div>
                                     </div>
                                 )}

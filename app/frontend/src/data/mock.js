@@ -7,7 +7,7 @@ export const profileData = {
     linkedin: "https://linkedin.com/in/abiyya-cybersec",
     semester: 2,
     gpa: "3.66",
-    bio: "Mahasiswa Rekayasa Keamanan Siber yang fokus pada penetration testing dan offensive security."
+    bio: "Cyber Security Engineering student | CTF Player | Offensive Security Enthusiast"
 };
 
 export const educationData = {
@@ -40,6 +40,10 @@ export const skillsData = [
     {
         category: "Tools",
         items: ["Kali Linux", "Wireshark", "Burp Suite", "Metasploit", "Git & GitHub", "Nmap", "Suricata", "Maltego"]
+    },
+    {
+        category: "Soft Skills",
+        items: ["Communication", "Teamwork", "Problem Solving", "Adaptability", "Time Management", "Leadership"]
     }
 ];
 
@@ -63,16 +67,30 @@ export const projectsData = [
 export const certificatesData = [
     {
         id: 1,
-        name: "Google Cybersecurity Professional Certificate",
-        issuer: "Coursera",
-        date: "Des 2023",
+        name: "Certificate of Course Completion - Cybersecurity Essentials",
+        issuer: "Cisco",
+        date: "Jan 2026",
         credentialUrl: "#"
     },
     {
         id: 2,
-        name: "Junior Cybersecurity Analyst",
-        issuer: "BNSP",
-        date: "Okt 2023",
+        name: "Badge - Junior Cybersecurity Analyst Career Path",
+        issuer: "Cisco",
+        date: "Jan 2026",
+        credentialUrl: "#"
+    },
+    {
+        id: 3,
+        name: "Achievement Module - Threat Analysis",
+        issuer: "Cisco",
+        date: "Jun 2026",
+        credentialUrl: "#"
+    },
+    {
+        id: 4,
+        name: "Achievement Module - Cybersecurity Administration",
+        issuer: "Cisco",
+        date: "Jun 2026",
         credentialUrl: "#"
     }
 ];

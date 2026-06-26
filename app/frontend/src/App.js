@@ -21,12 +21,12 @@ function App() {
     }, []);
 
     return (
-        <div className="App flex flex-col min-h-screen">
+        <div className="App flex flex-col min-h-screen overflow-x-hidden">
             <div className="bg-grid absolute inset-0 z-0 pointer-events-none"></div>
 
             <div className="flex w-full flex-grow relative">
                 {/* Full Screen Globe Animation Pane */}
-                <div id="animation-pane" className="hidden lg:block fixed inset-0 z-0 overflow-hidden pointer-events-none">
+                <div id="animation-pane" className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
                     <GlobeAnimation />
                 </div>
 

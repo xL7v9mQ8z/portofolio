@@ -26,7 +26,7 @@ const Experience = () => {
                         <h3 className="text-2xl font-bold text-gray-900">Organisasi</h3>
                     </div>
 
-                    <div className={`grid gap-6 ${organizations.length === 1 ? 'w-full grid-cols-1' : 'md:grid-cols-2'}`}>
+                    <div className={`grid gap-6 ${organizations.length === 1 ? 'w-full grid-cols-1' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
                         {organizations.map((exp) => (
                             <Card
                                 key={exp.id}

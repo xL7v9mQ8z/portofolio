@@ -1,13 +1,13 @@
 import React from 'react';
-import { Code, Target, Shield } from 'lucide-react';
+import { Code, Target, Flag } from 'lucide-react';
 import { Card } from '../ui/card';
 import { profileData } from '../../data/mock';
 
 const About = () => {
     const stats = [
         { label: 'Proyek Selesai', value: '3', icon: Code },
-        { label: 'Sertifikasi', value: '2', icon: Shield },
         { label: 'IPK', value: profileData.gpa, icon: Target },
+        { label: 'CTF-Flags Captured', value: '15+', icon: Flag }
     ];
 
     return (
@@ -16,15 +16,15 @@ const About = () => {
                 <div className="mb-12 text-left">
                     <span className="text-teal-600 font-medium tracking-wide">TENTANG SAYA</span>
                     <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2 uppercase">
-                        FOKUS SAYA TERLEKAT PADA <span className="text-teal-600">OFFENSIVE SECURITY</span>
+                        MINAT SAYA FOKUS PADA <span className="text-teal-600">OFFENSIVE SECURITY</span>
                     </h2>
                 </div>
 
-                <div className="max-w-4xl">
+                <div className="w-full">
                     {/* Bio Section */}
                     <div className="mb-10">
                         <p className="text-gray-600 leading-relaxed text-lg mb-8">
-                            {profileData.bio} Saya percaya, untuk membangun pertahanan yang tak tertembus, kita harus paham cara menembusnya terlebih dahulu.
+                            Cara terbaik untuk mempertahankan sebuah sistem adalah dengan memahami bagaimana sistem itu bisa ditembus. Saya senang mempelajari teknik-teknik serangan, aktif berlatih melalui CTF, dan memahami bagaimana kerentanan teknis bisa berdampak pada risiko sistem di dunia nyata.
                         </p>
                         <Card className="p-8 bg-gray-900 text-white border-0 shadow-xl relative overflow-hidden mb-12">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2" />

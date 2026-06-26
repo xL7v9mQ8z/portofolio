@@ -26,7 +26,7 @@ const Footer = () => {
                     <div>
                         <h3 className="text-xl font-bold mb-4">{profileData.name}</h3>
                         <p className="text-gray-400 text-sm leading-relaxed">
-                            {profileData.title} dengan passion pada offensive security.
+                            Cybersecurity Engineering Student | Offensive Security Enthusiast
                         </p>
                     </div>
 

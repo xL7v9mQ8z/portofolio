@@ -10,6 +10,7 @@ const GlobeAnimation = () => {
         let animationFrameId;
 
         let W, H;
+        let isMobile = false;
         const dpr = window.devicePixelRatio || 1;
 
         function resize() {
@@ -19,12 +20,17 @@ const GlobeAnimation = () => {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             W = rect.width;
             H = rect.height;
+            isMobile = W < 1024;
             computeR();
         }
 
         let R = 0;
         function computeR() {
-            R = Math.max(W * 0.45, H * 0.6);
+            if (isMobile) {
+                R = Math.max(W * 0.8, H * 0.35); // Keep it appropriately sized on mobile
+            } else {
+                R = Math.max(W * 0.45, H * 0.6);
+            }
         }
 
         resize();
@@ -292,8 +298,15 @@ const GlobeAnimation = () => {
             const scrollY = window.scrollY || 0;
             const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
             const scrollPercent = Math.min(1, Math.max(0, scrollY / maxScroll));
-            const cx = W * 0.85;
-            const cy = H * 1.1 - (H * 1.2 * scrollPercent);
+
+            let cx, cy;
+            if (isMobile) {
+                cx = W * 0.9;
+                cy = H * 0.4 - (H * 0.3 * scrollPercent);
+            } else {
+                cx = W * 0.85;
+                cy = H * 1.1 - (H * 1.2 * scrollPercent);
+            }
 
             ctx.clearRect(0, 0, W, H);
 

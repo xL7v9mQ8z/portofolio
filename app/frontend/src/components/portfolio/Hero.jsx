@@ -14,10 +14,10 @@ const Hero = () => {
             <span className="flex h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
             <span>$ run ./greeting.sh</span>
           </div>
-          <h1 className="text-5xl lg:text-7xl font-extrabold text-gray-900 leading-tight mb-6">
-            Halo, Saya <span className="gradient-text">{profileData.name}</span>
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 leading-tight mb-6 break-words">
+            <span className="gradient-text">{profileData.name}</span>
           </h1>
-          <p className="text-xl text-gray-600 mb-10 max-w-2xl leading-relaxed">
+          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl leading-relaxed">
             {profileData.bio}
           </p>
 
@@ -34,18 +34,18 @@ const Hero = () => {
             </Button>
           </div>
 
-          <div className="mt-16 flex items-center justify-start gap-8 grayscale opacity-50">
+          <div className="mt-16 flex flex-wrap items-center justify-start gap-6 lg:gap-8 grayscale opacity-50">
             <div className="flex items-center gap-2">
               <Shield className="w-6 h-6 text-gray-600" />
-              <span className="text-sm font-semibold uppercase tracking-wider">Cybersecurity</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Cybersecurity</span>
             </div>
             <div className="flex items-center gap-2">
               <Lock className="w-6 h-6 text-gray-600" />
-              <span className="text-sm font-semibold uppercase tracking-wider">Secure</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Secure</span>
             </div>
             <div className="flex items-center gap-2">
               <Terminal className="w-6 h-6 text-gray-600" />
-              <span className="text-sm font-semibold uppercase tracking-wider">Code</span>
+              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Code</span>
             </div>
           </div>
         </div>

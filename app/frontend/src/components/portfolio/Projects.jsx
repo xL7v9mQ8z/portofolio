@@ -19,7 +19,7 @@ const Projects = () => {
           {projectsData.map((project) => (
             <Card
               key={project.id}
-              className="bg-white hover:bg-teal-50 overflow-hidden group border-0 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover fade-in-scroll flex flex-col aspect-[4/3]"
+              className="bg-white hover:bg-teal-50 overflow-hidden group border-0 shadow-lg hover:shadow-2xl transition-all duration-300 card-hover fade-in-scroll flex flex-col h-full"
             >
               <div className="p-8 flex flex-col flex-grow">
                 <div className="flex justify-between items-start mb-4">

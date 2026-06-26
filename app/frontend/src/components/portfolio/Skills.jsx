@@ -4,19 +4,19 @@ import { skillsData } from '../../data/mock';
 
 const Skills = () => {
     return (
-        <section id="skills" className="py-24 bg-white pop-up-scroll">
-            <div className="max-w-6xl mx-auto px-6">
-                <div className="text-center mb-16">
+        <section id="skills" className="py-24 bg-transparent pop-up-scroll">
+            <div className="w-full px-6 lg:pl-32 lg:pr-12 xl:pl-48 xl:pr-16">
+                <div className="text-left mb-16">
                     <span className="text-teal-600 font-medium tracking-wide">KEAHLIAN</span>
                     <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2">
-                        Teknologi & Kompetensi
+                        Kompetensi
                     </h2>
-                    <div className="w-20 h-1 bg-teal-500 mx-auto mt-4 rounded-full" />
+                    <div className="w-20 h-1 bg-teal-500 mt-4 rounded-full" />
                 </div>
 
-                <div className="grid md:grid-cols-3 gap-8">
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
                     {skillsData.map((category, index) => (
-                        <Card key={index} className="p-8 border-0 shadow-lg hover:shadow-xl transition-all duration-300 card-hover skill-category fade-in-scroll">
+                        <Card key={index} className="p-8 border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 card-hover skill-category fade-in-scroll">
                             <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                                 <span className="w-2 h-6 bg-teal-500 rounded-full" />
                                 {category.category}
@@ -41,7 +41,7 @@ const Skills = () => {
                         <div>
                             <h4 className="text-2xl font-bold mb-4">Area Fokus Utama</h4>
                             <p className="text-gray-400 leading-relaxed">
-                                Saya terus mengembangkan diri dalam landscape keamanan siber yang terus berubah, dengan fokus pada keamanan aplikasi web dan offensive security.
+                                Minat saya berfokus pada offensive security. saya aktif berlatih melalui CyClab, TryHackMe, HackTheBox, dan platform CTF lainnya untuk mengasah kemampuan eksploitasi secara praktis, serta berkomitmen memahami teknik-teknik serangan secara mendalam agar dapat mengidentifikasi dan mengomunikasikan risiko di dunia nyata.
                             </p>
                         </div>
                         <div className="grid grid-cols-2 gap-4">
