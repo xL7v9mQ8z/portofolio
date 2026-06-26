@@ -5,20 +5,20 @@ import { educationData, profileData } from '../../data/mock';
 
 const Education = () => {
     return (
-        <section id="education" className="py-24 bg-gray-50 pop-up-scroll">
-            <div className="max-w-6xl mx-auto px-6 fade-in-scroll">
+        <section id="education" className="py-24 bg-transparent pop-up-scroll">
+            <div className="w-full px-6 lg:pl-32 lg:pr-12 xl:pl-48 xl:pr-16 fade-in-scroll">
                 {/* Section Header */}
-                <div className="text-center mb-16">
+                <div className="text-left mb-16">
                     <span className="text-teal-600 font-medium tracking-wide">PENDIDIKAN</span>
                     <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2">
                         Latar Belakang Akademik
                     </h2>
-                    <div className="w-20 h-1 bg-teal-500 mx-auto mt-4 rounded-full" />
+                    <div className="w-20 h-1 bg-teal-500 mt-4 rounded-full" />
                 </div>
 
                 <div className="grid lg:grid-cols-3 gap-8">
                     {/* Main Education Card */}
-                    <Card className="lg:col-span-2 p-8 border-0 shadow-lg bg-white hover:shadow-xl transition-shadow">
+                    <Card className="lg:col-span-2 p-8 border-0 shadow-lg bg-white hover:shadow-2xl transition-all duration-300 hover:bg-teal-50 group card-hover">
                         <div className="flex items-start gap-4 mb-6">
                             <div className="p-3 bg-teal-100 rounded-xl">
                                 <GraduationCap className="w-8 h-8 text-teal-600" />
@@ -79,7 +79,7 @@ const Education = () => {
                             <p className="text-gray-400">Mahasiswa Aktif</p>
                         </Card>
 
-                        <Card className="p-6 border-0 shadow-lg bg-white hover:shadow-xl transition-shadow">
+                        <Card className="p-6 border-0 shadow-lg bg-white hover:shadow-2xl transition-all duration-300 hover:bg-teal-50 group card-hover">
                             <h4 className="text-sm font-medium text-gray-500 mb-4">Pencapaian Akademik</h4>
                             <div className="space-y-4">
                                 <div className="flex items-center justify-between">
@@ -95,7 +95,7 @@ const Education = () => {
                             </div>
                         </Card>
 
-                        <Card className="p-6 border-0 shadow-lg bg-teal-50">
+                        <Card className="p-6 border-0 shadow-lg bg-teal-50 hover:shadow-2xl transition-all duration-300 card-hover group">
                             <div className="flex items-center gap-3">
                                 <div className="p-2 bg-teal-500 rounded-lg">
                                     <Award className="w-5 h-5 text-white" />

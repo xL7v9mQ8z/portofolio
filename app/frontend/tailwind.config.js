@@ -6,8 +6,8 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                'bg-white': '#FFFFFF',
-                'bg-light': '#F8FAFC',
+                'bg-white': '#f8fafcff',
+                'bg-light': '#f8fafcff',
                 'text-primary': '#0F172A',
                 'text-secondary': '#64748B',
                 'accent': '#0D9488',

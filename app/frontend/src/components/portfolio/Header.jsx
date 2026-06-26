@@ -26,13 +26,13 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'
-        }`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-[#F7F9F9]/95 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}
       style={{ animation: 'slideDown 0.8s ease-out' }}
     >
-      <nav className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+      <nav className="w-full px-6 lg:pl-32 lg:pr-32 xl:pl-48 xl:pr-48 flex items-center justify-between relative">
+        {/* Left: Brand */}
         <div
-          className="flex items-center gap-2 group cursor-pointer"
+          className="flex items-center gap-2 group cursor-pointer flex-shrink-0"
           onClick={() => smoothScrollTo('hero')}
         >
           <div className="p-2 bg-teal-600 rounded-lg group-hover:bg-teal-700 transition-colors">
@@ -43,8 +43,8 @@ const Header = () => {
           </span>
         </div>
 
-        {/* Desktop Nav */}
-        <ul className="hidden md:flex items-center gap-8">
+        {/* Center: Desktop Nav Links — truly centered on full header */}
+        <ul className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
           {navLinks.map((link) => (
             <li key={link.label}>
               <a
@@ -56,27 +56,29 @@ const Header = () => {
               </a>
             </li>
           ))}
-          <li className="ml-4 pl-4 border-l border-gray-100 flex items-center gap-3">
-            <a
-              href={profileData.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 bg-gray-50 rounded-lg text-gray-600 hover:bg-gray-900 hover:text-white transition-all duration-300 flex items-center justify-center"
-              title="GitHub"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href={profileData.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 bg-gray-50 rounded-lg text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center"
-              title="LinkedIn"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-          </li>
         </ul>
+
+        {/* Right: Social Icons — mirrored from brand position */}
+        <div className="hidden md:flex items-center gap-2 flex-shrink-0 border-l border-gray-200 pl-4">
+          <a
+            href={profileData.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 bg-gray-50 rounded-lg text-gray-600 hover:bg-gray-900 hover:text-white transition-all duration-300 flex items-center justify-center"
+            title="GitHub"
+          >
+            <Github className="w-5 h-5" />
+          </a>
+          <a
+            href={profileData.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-2 bg-gray-50 rounded-lg text-gray-600 hover:bg-blue-600 hover:text-white transition-all duration-300 flex items-center justify-center"
+            title="LinkedIn"
+          >
+            <Linkedin className="w-5 h-5" />
+          </a>
+        </div>
 
         {/* Mobile Menu Toggle */}
         <button

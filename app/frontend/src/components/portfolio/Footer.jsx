@@ -20,13 +20,13 @@ const Footer = () => {
 
     return (
         <footer className="bg-gray-900 text-white">
-            <div className="max-w-6xl mx-auto px-6 py-12">
+            <div className="w-full px-6 lg:pl-32 lg:pr-6 xl:pl-48 xl:pr-8 py-12">
                 <div className="grid md:grid-cols-3 gap-8 mb-8">
                     {/* Brand */}
                     <div>
                         <h3 className="text-xl font-bold mb-4">{profileData.name}</h3>
                         <p className="text-gray-400 text-sm leading-relaxed">
-                            {profileData.title} dengan passion melindungi sistem digital dan membangun solusi keamanan yang inovatif.
+                            {profileData.title} dengan passion pada offensive security.
                         </p>
                     </div>
 
@@ -70,6 +70,12 @@ const Footer = () => {
                                 className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:bg-blue-600 hover:text-white transition-colors"
                             >
                                 <Linkedin size={20} />
+                            </a>
+                            <a
+                                href={`mailto:${profileData.email}`}
+                                className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:bg-teal-600 hover:text-white transition-colors"
+                            >
+                                <Mail size={20} />
                             </a>
                         </div>
                     </div>
