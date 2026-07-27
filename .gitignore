@@ -69,3 +69,8 @@ Thumbs.db
 
 # Consolidated files
 files.txt
+
+# Agent configuration / tools
+.agents/
+.agent/
+skills-lock.json
