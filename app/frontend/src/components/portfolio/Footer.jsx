@@ -3,7 +3,6 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 import { profileData } from '../../data/mock';
 
 const Footer = () => {
-
     const quickLinks = [
         { label: 'Tentang', href: '#about' },
         { label: 'Proyek', href: '#projects' },
@@ -11,74 +10,53 @@ const Footer = () => {
         { label: 'Kontak', href: '#contact' },
     ];
 
-    const scrollToSection = (href) => {
-        const element = document.querySelector(href);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
     return (
-        <footer className="bg-gray-900 text-white">
-            <div className="w-full px-6 lg:pl-32 lg:pr-6 xl:pl-48 xl:pr-8 py-12">
-                <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <footer className="bg-bg-dark text-[#EDEAE4]">
+            <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 py-16">
+                <div className="flex flex-col md:flex-row justify-between gap-12 mb-16">
                     {/* Brand */}
-                    <div>
-                        <h3 className="text-xl font-bold mb-4">{profileData.name}</h3>
-                        <p className="text-gray-400 text-sm leading-relaxed">
-                            Cybersecurity Engineering Student | Offensive Security Enthusiast
+                    <div className="max-w-xs">
+                        <h3 className="text-2xl font-bold mb-3">{profileData.name}</h3>
+                        <p className="font-mono text-xs text-[#5A625F] leading-relaxed">
+                            Cybersecurity Engineering Student — Offensive Security Enthusiast
                         </p>
                     </div>
 
-                    {/* Quick Links */}
-                    <div>
-                        <h4 className="font-semibold mb-4">Quick Links</h4>
-                        <ul className="space-y-2">
-                            {quickLinks.map((link) => (
-                                <li key={link.label}>
-                                    <a
-                                        href={link.href}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            scrollToSection(link.href);
-                                        }}
-                                        className="text-gray-400 hover:text-teal-400 transition-colors text-sm"
-                                    >
-                                        {link.label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
+                    {/* Navigation */}
+                    <div className="flex flex-col gap-3">
+                        <span className="font-mono text-xs text-[#5A625F] uppercase tracking-widest mb-1">Navigate</span>
+                        {quickLinks.map((link) => (
+                            <a
+                                key={link.label}
+                                href={link.href}
+                                className="font-mono text-xs text-[#9BA3A0] hover:text-[#EDEAE4] transition-colors uppercase tracking-wider"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
                     </div>
 
-                    {/* Social Links */}
-                    <div>
-                        <h4 className="font-semibold mb-4">Ikuti Saya</h4>
-                        <div className="flex gap-3">
-                            <a
-                                href={profileData.github}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:bg-gray-700 hover:text-white transition-colors"
-                            >
-                                <Github size={20} />
-                            </a>
-                            <a
-                                href={profileData.linkedin}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:bg-blue-600 hover:text-white transition-colors"
-                            >
-                                <Linkedin size={20} />
-                            </a>
-                            <a
-                                href={`mailto:${profileData.email}`}
-                                className="p-2 bg-gray-800 rounded-lg text-gray-400 hover:bg-teal-600 hover:text-white transition-colors"
-                            >
-                                <Mail size={20} />
-                            </a>
-                        </div>
+                    {/* Contact */}
+                    <div className="flex flex-col gap-3">
+                        <span className="font-mono text-xs text-[#5A625F] uppercase tracking-widest mb-1">Contact</span>
+                        <a href={profileData.github} target="_blank" rel="noopener noreferrer"
+                            className="font-mono text-xs text-[#9BA3A0] hover:text-[#EDEAE4] transition-colors flex items-center gap-2">
+                            <Github size={13} /> GitHub
+                        </a>
+                        <a href={profileData.linkedin} target="_blank" rel="noopener noreferrer"
+                            className="font-mono text-xs text-[#9BA3A0] hover:text-[#EDEAE4] transition-colors flex items-center gap-2">
+                            <Linkedin size={13} /> LinkedIn
+                        </a>
+                        <a href={`mailto:${profileData.email}`}
+                            className="font-mono text-xs text-[#9BA3A0] hover:text-[#EDEAE4] transition-colors flex items-center gap-2">
+                            <Mail size={13} /> Email
+                        </a>
                     </div>
+                </div>
+
+                <div className="border-t border-[#2E3834] pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <span className="font-mono text-xs text-[#5A625F]">© {new Date().getFullYear()} {profileData.name}</span>
+                    <span className="font-mono text-xs text-[#5A625F]">Built with React</span>
                 </div>
             </div>
         </footer>

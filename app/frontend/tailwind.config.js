@@ -6,23 +6,33 @@ module.exports = {
     theme: {
         extend: {
             colors: {
-                'bg-white': '#f8fafcff',
-                'bg-light': '#f8fafcff',
-                'text-primary': '#0F172A',
-                'text-secondary': '#64748B',
-                'accent': '#0D9488',
-                'accent-hover': '#0f766e',
-                'border-light': '#E2E8F0',
+                /* Backgrounds */
+                'bg-warm': '#F5F3EF',  /* warm parchment */
+                'bg-alt': '#EDEAE4',  /* bone — alternating sections */
+                'bg-dark': '#19211E',  /* deep forest dark */
+
+                /* Ink text tones */
+                'ink': '#1A1F1E',
+                'ink-muted': '#5A625F',
+                'ink-faint': '#9BA3A0',
+
+                /* Accent */
+                'accent': '#2C5F52',  /* deep forest green */
+                'accent-hover': '#3D7A69',  /* lighter hover */
+
+                /* Borders */
+                'rule': '#D9D5CE',  /* warm border */
+                'rule-dark': '#2E3834',
+
             },
             fontFamily: {
-                sans: ['Inter', 'sans-serif'],
+                sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Geist"', 'Helvetica', 'Arial', 'sans-serif'],
                 mono: ['JetBrains Mono', 'monospace'],
+                serif: ['"DM Serif Display"', 'Georgia', 'serif'],
             },
             boxShadow: {
-                'sm': '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-                'md': '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-                'lg': '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
-                'xl': '0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)',
+                'xs': '0 1px 2px 0 rgba(26,31,30,0.05)',
+                'sm': '0 2px 4px 0 rgba(26,31,30,0.06)',
             },
         },
     },

@@ -1,54 +1,53 @@
-import { Shield, Lock, Terminal, ArrowRight } from 'lucide-react';
-import { Button } from '../ui/button';
 import { profileData } from '../../data/mock';
 import { smoothScrollTo } from '../../utils/animations';
 
 const Hero = () => {
   return (
-    <section id="hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-transparent pop-up-scroll">
+    <section id="hero" className="relative min-h-[100dvh] flex items-center pt-24 overflow-hidden border-b border-rule fade-in-slide">
+      <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 relative z-10 flex flex-col md:flex-row items-center gap-12 md:gap-24 opacity-0 fade-in-slide delay-100">
 
-
-      <div className="w-full px-6 lg:pl-32 lg:pr-12 xl:pl-48 xl:pr-16 relative z-10 flex flex-col items-start text-left">
-        <div className="fade-in-scroll flex flex-col items-start">
-          <div className="inline-flex items-center gap-3 px-4 py-2 rounded-lg bg-gray-900 text-teal-400 font-mono text-sm mb-8 border border-gray-800 shadow-2xl">
-            <span className="flex h-2 w-2 rounded-full bg-teal-500 animate-pulse"></span>
-            <span>$ run ./greeting.sh</span>
-          </div>
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-extrabold text-gray-900 leading-tight mb-6 break-words">
-            <span className="gradient-text">{profileData.name}</span>
+        {/* Left Side: Typography manifesto */}
+        <div className="flex-1 flex flex-col items-start text-left max-w-2xl">
+          <p className="font-mono text-xs text-ink-faint uppercase tracking-widest mb-6">
+            Cybersecurity Engineer
+          </p>
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-sans font-bold text-ink leading-[1.05] mb-6 tracking-tight">
+            {profileData.name}
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl leading-relaxed">
+          <p className="text-lg text-ink-muted mb-10 max-w-md leading-relaxed">
             {profileData.bio}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-start w-full">
-            <Button
-              size="lg"
-              className="rounded-full gap-2 btn-animated"
+          <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <button
+              className="bg-accent text-[#F5F3EF] font-semibold px-8 py-3 hover:bg-accent-hover transition-colors w-full sm:w-auto"
               onClick={() => smoothScrollTo('projects')}
             >
-              Lihat Proyek <ArrowRight className="w-4 h-4" />
-            </Button>
-            <Button variant="outline" size="lg" className="rounded-full gap-2 btn-animated">
+              Lihat Proyek
+            </button>
+            <a
+              href="https://drive.google.com/drive/folders/1gvKPf-brm8ghHXVGXLvQ6-9hV8jFTzQ5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-rule text-ink font-medium px-8 py-3 hover:bg-bg-alt transition-colors text-center w-full sm:w-auto"
+            >
               Download CV
-            </Button>
-          </div>
-
-          <div className="mt-16 flex flex-wrap items-center justify-start gap-6 lg:gap-8 grayscale opacity-50">
-            <div className="flex items-center gap-2">
-              <Shield className="w-6 h-6 text-gray-600" />
-              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Cybersecurity</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Lock className="w-6 h-6 text-gray-600" />
-              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Secure</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Terminal className="w-6 h-6 text-gray-600" />
-              <span className="text-xs sm:text-sm font-semibold uppercase tracking-wider">Code</span>
-            </div>
+            </a>
           </div>
         </div>
+
+        {/* Right Side: Spare geometric block */}
+        <div className="flex-1 w-full hidden lg:flex justify-end">
+          <div className="w-full max-w-sm aspect-square bg-bg-alt border border-rule flex flex-col justify-end p-10">
+            <span className="font-mono text-xs text-ink-faint uppercase tracking-widest block mb-4">
+              01 / Approach
+            </span>
+            <p className="text-base text-ink-muted leading-relaxed">
+              Offense-first thinking. Understanding how systems break is the only way to know how to defend them.
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
   );

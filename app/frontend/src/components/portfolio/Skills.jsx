@@ -1,57 +1,53 @@
 import React from 'react';
-import { Card } from '../ui/card';
 import { skillsData } from '../../data/mock';
 
 const Skills = () => {
     return (
-        <section id="skills" className="py-24 bg-transparent pop-up-scroll">
-            <div className="w-full px-6 lg:pl-32 lg:pr-12 xl:pl-48 xl:pr-16">
-                <div className="text-left mb-16">
-                    <span className="text-teal-600 font-medium tracking-wide">KEAHLIAN</span>
-                    <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2">
-                        Kompetensi
+        <section id="skills" className="py-24 bg-bg-alt border-b border-rule fade-in-slide delay-200">
+            <div className="w-full max-w-7xl mx-auto px-6 lg:px-12">
+                <div className="mb-16">
+                    <h2 className="text-3xl font-sans font-bold text-ink tracking-tight">
+                        Competencies
                     </h2>
-                    <div className="w-20 h-1 bg-teal-500 mt-4 rounded-full" />
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12 mb-24">
                     {skillsData.map((category, index) => (
-                        <Card key={index} className="p-8 border-0 shadow-lg bg-white hover:shadow-xl transition-all duration-300 card-hover skill-category fade-in-scroll">
-                            <h3 className="text-xl font-bold text-gray-900 mb-6 flex items-center gap-2">
-                                <span className="w-2 h-6 bg-teal-500 rounded-full" />
+                        <div key={index} className="flex flex-col">
+                            <h3 className="text-sm font-mono uppercase tracking-widest text-ink-faint mb-6 border-b border-rule pb-2">
                                 {category.category}
                             </h3>
-                            <div className="flex flex-wrap gap-3">
+                            <ul className="flex flex-col gap-3">
                                 {category.items.map((skill) => (
-                                    <span
+                                    <li
                                         key={skill}
-                                        className="px-4 py-2 bg-gray-50 text-gray-700 text-sm font-medium rounded-lg border border-gray-100 hover:border-teal-200 hover:bg-teal-50 transition-colors"
+                                        className="text-base text-ink font-medium"
                                     >
                                         {skill}
-                                    </span>
+                                    </li>
                                 ))}
-                            </div>
-                        </Card>
+                            </ul>
+                        </div>
                     ))}
                 </div>
 
-                {/* Focus Areas */}
-                <div className="mt-16 p-8 bg-gray-900 rounded-2xl text-white">
-                    <div className="grid md:grid-cols-2 gap-12 items-center">
-                        <div>
-                            <h4 className="text-2xl font-bold mb-4">Area Fokus Utama</h4>
-                            <p className="text-gray-400 leading-relaxed">
-                                Minat saya berfokus pada offensive security. saya aktif berlatih melalui CyClab, TryHackMe, HackTheBox, dan platform CTF lainnya untuk mengasah kemampuan eksploitasi secara praktis, serta berkomitmen memahami teknik-teknik serangan secara mendalam agar dapat mengidentifikasi dan mengomunikasikan risiko di dunia nyata.
+                {/* Focus Block — stark dark section */}
+                <div className="p-10 md:p-14 bg-bg-dark text-[#EDEAE4]">
+                    <div className="flex flex-col md:flex-row gap-12 md:gap-24">
+                        <div className="flex-1">
+                            <h4 className="text-2xl font-bold mb-6">Primary Focus</h4>
+                            <p className="text-[#9BA3A0] leading-relaxed text-lg max-w-lg">
+                                Minat saya berfokus pada offensive security. Saya aktif berlatih melalui CyClab, TryHackMe, HackTheBox, dan platform CTF lainnya untuk mengasah kemampuan eksploitasi secara praktis.
                             </p>
                         </div>
-                        <div className="grid grid-cols-2 gap-4">
-                            <div className="p-4 bg-gray-800 rounded-xl border border-gray-700">
-                                <p className="text-teal-400 font-bold mb-1">Defense</p>
-                                <p className="text-xs text-gray-500 uppercase tracking-tighter">Blue Team</p>
+                        <div className="md:w-1/3 flex flex-col justify-center gap-8 border-t md:border-t-0 md:border-l border-[#2E3834] pt-8 md:pt-0 md:pl-8">
+                            <div className="flex flex-col">
+                                <span className="font-mono text-xs text-[#5A625F] uppercase tracking-widest mb-1">Methodology</span>
+                                <span className="text-xl font-bold text-[#EDEAE4]">Red Team</span>
                             </div>
-                            <div className="p-4 bg-gray-800 rounded-xl border border-gray-700">
-                                <p className="text-pink-400 font-bold mb-1">Offense</p>
-                                <p className="text-xs text-gray-500 uppercase tracking-tighter">Red Team</p>
+                            <div className="flex flex-col">
+                                <span className="font-mono text-xs text-[#5A625F] uppercase tracking-widest mb-1">Platform</span>
+                                <span className="text-xl font-bold text-[#EDEAE4]">CTF / HackTheBox</span>
                             </div>
                         </div>
                     </div>

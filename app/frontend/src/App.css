@@ -1,38 +1,55 @@
-/* Main application styles */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap');
+/* Clean Utilitarian Foundation */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
 
 :root {
   /* Typography */
-  --font-inter: 'Inter', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Geist", Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+  --font-serif: 'DM Serif Display', Georgia, serif;
 
-  /* Color Palette - Exact Specifications */
-  --color-bg-white: #F7F9F9;
-  --color-bg-light: #F8FAFC;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #64748B;
-  --color-accent: #0D9488;
-  --color-accent-hover: #0f766e;
-  --color-accent-2: #14b8a6;
-  --color-border: #E2E8F0;
+  /* === ELEGANT COLOR SYSTEM === */
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  /* Backgrounds — warm ivory tones, not clinical white */
+  --color-bg: #F5F3EF;
+  /* warm parchment — section A */
+  --color-bg-alt: #EDEAE4;
+  /* slightly deeper bone — section B */
+  --color-bg-dark: #19211E;
+  /* deep forest near-black — footer/dark blocks */
+
+  /* Text — ink family, not pure #000 or generic gray */
+  --color-ink: #1A1F1E;
+  /* near-black with warmth */
+  --color-ink-muted: #5A625F;
+  /* warm middle gray */
+  --color-ink-faint: #9BA3A0;
+  /* utility labels */
+
+  /* Accent — single, restrained, used only for interactive meaning */
+  --color-accent: #2C5F52;
+  /* deep forest green */
+  --color-accent-warm: #3D7A69;
+  /* hover state, a shade lighter */
+
+  /* Borders — barely-there dividers */
+  --color-border: #D9D5CE;
+  /* warm gray-beige rule */
+  --color-border-dark: #2E3834;
+  /* for dark sections */
+
+  /* Scrollbar */
+  --color-scroll-thumb: #C5BFB5;
 }
 
 body {
   margin: 0;
-  font-family: var(--font-inter);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-bg-white);
-  color: var(--color-text-primary);
-  position: relative;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
 html {
@@ -41,10 +58,17 @@ html {
 
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .App {
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -54,62 +78,34 @@ main {
   flex: 1;
 }
 
+/* Mono elements */
 code,
-pre {
+pre,
+.font-mono {
   font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
 }
 
-/* Animated Background Grid */
-.bg-grid {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    linear-gradient(rgba(13, 148, 136, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(13, 148, 136, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
-  pointer-events: none;
-  z-index: 0;
-  animation: gridMove 20s linear infinite;
+/* Serif accent — for large headings if needed */
+.font-serif {
+  font-family: var(--font-serif);
 }
 
-@keyframes gridMove {
-  0% {
-    transform: translate(0, 0);
-  }
-
-  100% {
-    transform: translate(50px, 50px);
-  }
+/* Base transition */
+a,
+button,
+.project-row {
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Gradient Text Utility */
-.gradient-text {
-  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-2) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Keyframe Animations */
-@keyframes slideDown {
-  from {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-@keyframes fadeInUp {
+/* Motion Intensity 4 — Fade + Slide 4px */
+@keyframes fadeInSlideUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(4px);
   }
 
   to {
@@ -118,195 +114,42 @@ pre {
   }
 }
 
-@keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%) translateY(-100%) rotate(45deg);
-  }
-
-  100% {
-    transform: translateX(100%) translateY(100%) rotate(45deg);
-  }
-}
-
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
-
-.animate-blob {
-  animation: blob 7s infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animation-delay-4000 {
-  animation-delay: 4s;
-}
-
-/* Scroll Animations */
-.fade-in-scroll {
+.fade-in-slide {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  animation: fadeInSlideUp 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.fade-in-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
+.delay-100 {
+  animation-delay: 100ms;
 }
 
-/* Pop-up Scroll Animation (Fade in from bottom) */
-.pop-up-scroll {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+.delay-200 {
+  animation-delay: 200ms;
 }
 
-.pop-up-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
+.delay-300 {
+  animation-delay: 300ms;
 }
 
-/* Custom scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-light);
+  background: var(--color-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-accent);
-  border-radius: 4px;
+  background: var(--color-scroll-thumb);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-ink-faint);
 }
 
-/* Shimmer Effect Container */
-.shimmer-container {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-container::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(13, 148, 136, 0.1), transparent);
-  animation: shimmer 3s infinite;
-  z-index: 1;
-}
-
-/* Enhanced Button Animations */
-.btn-animated {
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-animated::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.btn-animated:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-.btn-animated:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 40px rgba(13, 148, 136, 0.3);
-}
-
-/* Card Hover Effects */
-.card-hover {
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.card-hover:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(13, 148, 136, 0.15);
-}
-
-/* Glowing Effect */
-.glow {
-  box-shadow: 0 0 20px rgba(13, 148, 136, 0.5);
-}
-
-.glow-pulse {
-  animation: glowPulse 2s ease-in-out infinite;
-}
-
-@keyframes glowPulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(13, 148, 136, 0.5);
-  }
-
-  50% {
-    box-shadow: 0 0 30px rgba(13, 148, 136, 0.8);
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .bg-grid {
-    background-size: 30px 30px;
-  }
-
-  @keyframes gridMove {
-    0% {
-      transform: translate(0, 0);
-    }
-
-    100% {
-      transform: translate(30px, 30px);
-    }
-  }
+/* Italic clearance */
+.italic-clearance {
+  line-height: 1.1;
+  padding-bottom: 0.25rem;
 }

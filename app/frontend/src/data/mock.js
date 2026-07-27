@@ -7,7 +7,7 @@ export const profileData = {
     linkedin: "https://linkedin.com/in/abiyya-cybersec",
     semester: 2,
     gpa: "3.66",
-    bio: "Cyber Security Engineering student | CTF Player | Offensive Security Enthusiast"
+    bio: "Offensive Security Enthusiast | CTF Player"
 };
 
 export const educationData = {
@@ -53,14 +53,14 @@ export const projectsData = [
         title: "AIVAST (AI Powered Vulnerability Assessment and Scanning Tool)",
         description: "AIVAST adalah alat pemindaian keamanan yang menggabungkan alat keamanan tradisional seperti nmap dan nikto dengan kemampuan LLM (Groq) untuk analisis hasil secara otomatis.",
         tech: ["Python", "Flask", "CSS", "HTML", "JavaScript"],
-        link: "#"
+        link: "https://github.com/xerc-o/AIVAST"
     },
     {
         id: 2,
         title: "KeepSafe",
         description: "Chrome extension yang membantu mengidentifikasi dan memblokir link berbahaya dari phishing, gambling, dan konten eksplisit melalui analisis heuristik dan pattern matching.",
         tech: ["HTML", "CSS", "JavaScript"],
-        link: "#"
+        link: "https://github.com/xerc-o/KeepSafe"
     }
 ];
 

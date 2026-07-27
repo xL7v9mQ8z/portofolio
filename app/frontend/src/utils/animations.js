@@ -28,38 +28,6 @@ export const initScrollAnimations = () => {
     };
 };
 
-/**
- * Initialize animated skill bars
- * Triggers skill bar animations when they come into viewport
- */
-export const initSkillBarAnimations = () => {
-    const skillObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const progressBars = entry.target.querySelectorAll('.skill-progress');
-                progressBars.forEach(bar => {
-                    const width = bar.style.width;
-                    bar.style.width = '0';
-                    setTimeout(() => {
-                        bar.style.width = width;
-                    }, 100);
-                });
-                skillObserver.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    });
-
-    document.querySelectorAll('.skill-category').forEach(category => {
-        skillObserver.observe(category);
-    });
-
-    return () => {
-        skillObserver.disconnect();
-    };
-};
 
 /**
  * Smooth scroll to element

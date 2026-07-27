@@ -1,50 +1,42 @@
 import React from 'react';
-import { Code, Target, Flag } from 'lucide-react';
-import { Card } from '../ui/card';
 import { profileData } from '../../data/mock';
 
 const About = () => {
     const stats = [
-        { label: 'Proyek Selesai', value: '3', icon: Code },
-        { label: 'IPK', value: profileData.gpa, icon: Target },
-        { label: 'CTF-Flags Captured', value: '15+', icon: Flag }
+        { label: 'Completed Engagements', value: '3' },
+        { label: 'Academic Standing (GPA)', value: profileData.gpa },
+        { label: 'CTF Flags Captured', value: '15+' }
     ];
 
     return (
-        <section id="about" className="py-24 bg-transparent overflow-hidden pop-up-scroll">
-            <div className="w-full px-6 lg:pl-32 lg:pr-12 xl:pl-48 xl:pr-16 fade-in-scroll">
-                <div className="mb-12 text-left">
-                    <span className="text-teal-600 font-medium tracking-wide">TENTANG SAYA</span>
-                    <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mt-2 uppercase">
-                        MINAT SAYA FOKUS PADA <span className="text-teal-600">OFFENSIVE SECURITY</span>
+        <section id="about" className="py-24 bg-bg-alt border-b border-rule fade-in-slide delay-300">
+            <div className="w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col lg:flex-row gap-16 lg:gap-24">
+
+                {/* Left Side: Statement */}
+                <div className="flex-1">
+                    <h2 className="text-3xl font-sans font-bold text-ink tracking-tight mb-8">
+                        Offensive Security
                     </h2>
-                </div>
-
-                <div className="w-full">
-                    {/* Bio Section */}
-                    <div className="mb-10">
-                        <p className="text-gray-600 leading-relaxed text-lg mb-8">
-                            Cara terbaik untuk mempertahankan sebuah sistem adalah dengan memahami bagaimana sistem itu bisa ditembus. Saya senang mempelajari teknik-teknik serangan, aktif berlatih melalui CTF, dan memahami bagaimana kerentanan teknis bisa berdampak pada risiko sistem di dunia nyata.
+                    <p className="text-lg text-ink-muted leading-relaxed mb-8 max-w-lg">
+                        Cara terbaik untuk mempertahankan sebuah sistem adalah dengan memahami bagaimana sistem itu bisa ditembus. Saya senang mempelajari teknik-teknik serangan, aktif berlatih melalui CTF, dan memahami bagaimana kerentanan teknis bisa berdampak pada risiko sistem di dunia nyata.
+                    </p>
+                    <div className="pl-6 border-l-2 border-ink py-2" style={{ borderColor: 'var(--color-accent)' }}>
+                        <p className="italic text-ink leading-relaxed">
+                            "Tujuan saya adalah untuk terus belajar dan berkontribusi dalam membangun masa depan digital yang lebih aman bagi semua orang."
                         </p>
-                        <Card className="p-8 bg-gray-900 text-white border-0 shadow-xl relative overflow-hidden mb-12">
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2" />
-                            <p className="italic text-gray-300 leading-relaxed text-lg relative z-10">
-                                "Tujuan saya adalah untuk terus belajar dan berkontribusi dalam membangun masa depan digital yang lebih aman bagi semua orang."
-                            </p>
-                        </Card>
-                    </div>
-
-                    {/* Stats Row Horizontal */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 fade-in-scroll">
-                        {stats.map((stat, index) => (
-                            <div key={index} className="text-left p-6 rounded-2xl bg-gray-50 border border-gray-100 shadow-md hover:shadow-2xl transition-all duration-300 card-hover group hover:bg-teal-50">
-                                <stat.icon className="w-8 h-8 text-teal-600 mb-3 group-hover:text-teal-700 transition-colors" />
-                                <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-                                <p className="text-sm text-gray-500 uppercase font-medium tracking-wide mt-1">{stat.label}</p>
-                            </div>
-                        ))}
                     </div>
                 </div>
+
+                {/* Right Side: Stats */}
+                <div className="w-full lg:w-1/3 flex flex-row flex-wrap lg:flex-col gap-6 lg:gap-8">
+                    {stats.map((stat, index) => (
+                        <div key={index} className="flex flex-col pb-4 lg:pb-6 border-b border-rule last:border-0 last:pb-0 min-w-[120px] flex-1 lg:flex-none">
+                            <span className="text-3xl lg:text-4xl font-bold text-ink mb-2">{stat.value}</span>
+                            <span className="font-mono text-xs text-ink-faint uppercase tracking-widest leading-tight">{stat.label}</span>
+                        </div>
+                    ))}
+                </div>
+
             </div>
         </section>
     );
